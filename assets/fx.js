@@ -365,7 +365,30 @@
     let gl = null;
     try { gl = document.createElement("canvas").getContext("webgl2"); } catch { /* 不支援 */ }
     if (gl) {
-      const load = () => import("./fx-galaxy.js?v=20261120c").then((m) => m.mount(panel, PROJECTS, CAT)).catch(() => { /* 失敗就保留原本面板 */ });
+      const load = () => import("./fx-galaxy.js?v=20261122b").then((m) => m.mount(panel, PROJECTS, CAT)).catch(() => { /* 失敗就保留原本面板 */ });
+      ("requestIdleCallback" in window) ? requestIdleCallback(load, { timeout: 1500 }) : setTimeout(load, 600);
+    }
+  }
+
+  /* ── 分類頁 3D 形象展示：頁首下方的寬版展示帶，條件同上 ── */
+  const SCENES = { "systems.html": "systems", "education.html": "education", "creator.html": "creator", "experiments.html": "experiments" };
+  const curNav = $('.site-nav a[aria-current="page"]');
+  const sceneName = curNav && SCENES[curNav.getAttribute("href")];
+  const pageHero = $(".page-hero");
+  if (sceneName && pageHero && !reduce && !saveData && matchMedia("(min-width: 901px)").matches) {
+    let gl = null;
+    try { gl = document.createElement("canvas").getContext("webgl2"); } catch { /* 不支援 */ }
+    if (gl) {
+      const load = () => {
+        const band = document.createElement("section");
+        band.className = "scene-band";
+        band.setAttribute("aria-hidden", "true");
+        band.innerHTML = '<div class="container"></div>';
+        pageHero.after(band);
+        import(`./scene-${sceneName}.js?v=20261122e`)
+          .then((m) => m.mount(band.firstChild, PROJECTS, CAT))
+          .catch(() => band.remove());
+      };
       ("requestIdleCallback" in window) ? requestIdleCallback(load, { timeout: 1500 }) : setTimeout(load, 600);
     }
   }
