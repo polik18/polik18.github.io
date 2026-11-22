@@ -4,7 +4,7 @@
    ・遊戲傳送門（Cyber Snake 3D）：鎖定時漩渦加速，蛇衝向傳送門繞圈
    ・三面全像終端機（AI 專欄文章）：蛇靠近時亮起；鎖定時面板前移放大、掃描線掃過
    文章標題與連結直接讀取頁面上的文章卡片，內容更新時不必改這支程式。 */
-import { THREE, ADD, mountScene } from "./fx-scene-core.js?v=20261122e";
+import { THREE, ADD, mountScene } from "./fx-scene-core.js?v=20261123b";
 
 const C = 0xa3e635, C2 = 0x22d3ee, C3 = 0xf472b6;
 

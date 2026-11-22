@@ -52,11 +52,58 @@ export function scramble(el, text, ms = 420) {
     const k = Math.min(1, (now - t0) / ms);
     const shown = Math.floor(text.length * k);
     let out = text.slice(0, shown);
-    for (let i = shown; i < text.length; i++) out += text[i] === " " ? " " : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+    for (let i = shown; i < text.length; i++) out += text[i] === " " || text[i] === "\n" ? text[i] : GLYPHS[(Math.random() * GLYPHS.length) | 0];
     el.textContent = out;
     if (k < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
+}
+
+/* 鎖定 HUD：準星（ACQUIRING → LOCKED）、引導線、解碼資料卡，可選 AR 放大鏡。
+   首頁星系與分類頁共用；樣式在 portfolio.css 的 .gx-* 區段。 */
+export function createHud(stage, { lens = false } = {}) {
+  stage.insertAdjacentHTML("beforeend", `
+    <svg class="gx-svg"><polyline class="gx-lead" pathLength="1" points="0,0 0,0"/><circle class="gx-dot" r="2.5"/></svg>
+    <div class="gx-reticle"><i></i><i></i><i></i><i></i><b></b><span class="gx-tag">ACQUIRING</span></div>
+    ${lens ? '<div class="gx-ar"><div class="gx-lens"><canvas></canvas><span class="gx-scan"></span></div></div>' : ""}
+    <div class="gx-card"><small class="gx-id"></small><strong class="gx-name"></strong><span class="gx-data"></span><em>CLICK ▸ ENTER</em></div>`);
+  const $ = (q) => stage.querySelector(q);
+  const reticle = $(".gx-reticle"), tag = $(".gx-tag"), lead = $(".gx-lead"), dot = $(".gx-dot");
+  const card = $(".gx-card"), idEl = $(".gx-id"), nameEl = $(".gx-name"), dataEl = $(".gx-data");
+  return {
+    lensCanvas: lens ? $(".gx-lens canvas") : null,
+    acquire(color) {
+      if (color) stage.style.setProperty("--gx", color);
+      stage.classList.remove("is-locked");
+      stage.classList.add("is-acq");
+      tag.textContent = "ACQUIRING";
+      nameEl.textContent = idEl.textContent = dataEl.textContent = "";
+    },
+    lock({ id, name, data }) {
+      stage.classList.add("is-locked");
+      tag.textContent = "LOCKED";
+      scramble(idEl, id, 300);
+      scramble(nameEl, name, 480);
+      scramble(dataEl, data, 620);
+    },
+    release() { stage.classList.remove("is-acq", "is-locked"); },
+    // 資料卡上緣（引導線預設終點）
+    cardPoint() { return { x: card.offsetLeft + 26, y: card.offsetTop - 4 }; },
+    // c：目標的畫面座標；size：準星邊長；end：引導線終點
+    place(c, size, end = this.cardPoint()) {
+      reticle.style.left = `${c.x}px`;
+      reticle.style.top = `${c.y}px`;
+      reticle.style.setProperty("--s", `${size}px`);
+      stage.classList.toggle("tag-up", c.y > stage.clientHeight * 0.5 || c.y + size / 2 + 34 > card.offsetTop);
+      const dy = end.y - c.y, dx = end.x - c.x, m = Math.min(Math.abs(dy), Math.abs(dx));
+      const mid = { x: c.x + Math.sign(dx) * m, y: c.y + Math.sign(dy) * m };
+      const L = Math.hypot(mid.x - c.x, mid.y - c.y) || 1;
+      const st = { x: c.x + ((mid.x - c.x) / L) * size * 0.55, y: c.y + ((mid.y - c.y) / L) * size * 0.55 };
+      lead.setAttribute("points", `${st.x.toFixed(1)},${st.y.toFixed(1)} ${mid.x.toFixed(1)},${mid.y.toFixed(1)} ${end.x.toFixed(1)},${end.y.toFixed(1)}`);
+      dot.setAttribute("cx", end.x.toFixed(1));
+      dot.setAttribute("cy", end.y.toFixed(1));
+    },
+  };
 }
 
 export function mountScene(host, { color = 0x67e8f9, hint = "HOVER TO SCAN", fov = 35, build }) {
@@ -64,15 +111,9 @@ export function mountScene(host, { color = 0x67e8f9, hint = "HOVER TO SCAN", fov
   stage.className = "galaxy-stage scene-stage";
   stage.setAttribute("aria-hidden", "true");
   stage.style.setProperty("--gx", hex(color));
-  stage.innerHTML = `
-    <svg class="gx-svg"><polyline class="gx-lead" pathLength="1" points="0,0 0,0"/><circle class="gx-dot" r="2.5"/></svg>
-    <div class="gx-reticle"><i></i><i></i><i></i><i></i><b></b><span class="gx-tag">ACQUIRING</span></div>
-    <div class="gx-card"><small class="gx-id"></small><strong class="gx-name"></strong><span class="gx-data"></span><em>CLICK ▸ ENTER</em></div>
-    <div class="gx-hint">${hint}</div>`;
+  const hud = createHud(stage);
+  stage.insertAdjacentHTML("beforeend", `<div class="gx-hint">${hint}</div>`);
   host.appendChild(stage);
-  const $ = (s) => stage.querySelector(s);
-  const reticle = $(".gx-reticle"), tag = $(".gx-tag"), lead = $(".gx-lead"), dot = $(".gx-dot");
-  const card = $(".gx-card"), idEl = $(".gx-id"), nameEl = $(".gx-name"), dataEl = $(".gx-data");
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
@@ -119,27 +160,20 @@ export function mountScene(host, { color = 0x67e8f9, hint = "HOVER TO SCAN", fov
     ctx.focus = tg;
     ctx.locked = false;
     lockT = now;
-    stage.classList.remove("is-locked");
-    stage.classList.add("is-acq");
-    tag.textContent = "ACQUIRING";
-    nameEl.textContent = idEl.textContent = dataEl.textContent = "";
+    hud.acquire();
   };
   const confirmLock = () => {
     const tg = ctx.focus;
     ctx.locked = true;
-    stage.classList.add("is-locked");
-    tag.textContent = "LOCKED";
     const data = typeof tg.info.data === "function" ? tg.info.data() : tg.info.data;
-    scramble(idEl, tg.info.id, 300);
-    scramble(nameEl, tg.info.name, 480);
-    scramble(dataEl, data, 620);
+    hud.lock({ id: tg.info.id, name: tg.info.name, data });
     tg.onLock?.(ctx);
   };
   const release = () => {
     ctx.focus?.onRelease?.(ctx);
     ctx.focus = null;
     ctx.locked = false;
-    stage.classList.remove("is-acq", "is-locked");
+    hud.release();
   };
 
   const v = new THREE.Vector3(), w = new THREE.Vector3(), camRight = new THREE.Vector3();
@@ -174,19 +208,7 @@ export function mountScene(host, { color = 0x67e8f9, hint = "HOVER TO SCAN", fov
       camRight.setFromMatrixColumn(camera.matrixWorld, 0);
       const e = scr(w.copy(v).addScaledVector(camRight, tg.radius));
       const size = Math.max(40, Math.min(220, Math.hypot(e.x - c.x, e.y - c.y) * 2));
-      reticle.style.left = `${c.x}px`;
-      reticle.style.top = `${c.y}px`;
-      reticle.style.setProperty("--s", `${size}px`);
-      stage.classList.toggle("tag-up", c.y > ctx.H * 0.5 || c.y + size / 2 + 34 > card.offsetTop);
-      // 引導線：準星 → 資料卡上緣
-      const end = { x: card.offsetLeft + 26, y: card.offsetTop - 4 };
-      const dy = end.y - c.y, dx = end.x - c.x;
-      const mid = { x: c.x + Math.sign(dx) * Math.min(Math.abs(dy), Math.abs(dx)), y: c.y + Math.sign(dy) * Math.min(Math.abs(dy), Math.abs(dx)) };
-      const L = Math.hypot(mid.x - c.x, mid.y - c.y) || 1;
-      const st = { x: c.x + ((mid.x - c.x) / L) * size * 0.55, y: c.y + ((mid.y - c.y) / L) * size * 0.55 };
-      lead.setAttribute("points", `${st.x.toFixed(1)},${st.y.toFixed(1)} ${mid.x.toFixed(1)},${mid.y.toFixed(1)} ${end.x.toFixed(1)},${end.y.toFixed(1)}`);
-      dot.setAttribute("cx", end.x.toFixed(1));
-      dot.setAttribute("cy", end.y.toFixed(1));
+      hud.place(c, size);
     }
   };
   requestAnimationFrame(frame);

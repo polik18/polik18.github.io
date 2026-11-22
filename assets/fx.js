@@ -358,38 +358,57 @@
     }
   }
 
-  /* ── 3D 專案星系：只在桌機、非省流量、支援 WebGL、未要求減少動態時載入 ── */
-  const panel = $(".hero .hero-panel");
+  /* ── 3D 互動：只在桌機、非省流量、支援 WebGL2、未要求減少動態時載入；
+        不符合條件（手機、減少動態等）或載入失敗時，改放靜態示意圖 ── */
   const saveData = navigator.connection && navigator.connection.saveData;
-  if (panel && !reduce && !saveData && matchMedia("(min-width: 901px)").matches) {
-    let gl = null;
-    try { gl = document.createElement("canvas").getContext("webgl2"); } catch { /* 不支援 */ }
-    if (gl) {
-      const load = () => import("./fx-galaxy.js?v=20261122b").then((m) => m.mount(panel, PROJECTS, CAT)).catch(() => { /* 失敗就保留原本面板 */ });
-      ("requestIdleCallback" in window) ? requestIdleCallback(load, { timeout: 1500 }) : setTimeout(load, 600);
-    }
+  const can3D = () => {
+    if (reduce || saveData || !matchMedia("(min-width: 901px)").matches) return false;
+    try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; }
+  };
+  const idle = (fn) => ("requestIdleCallback" in window) ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 600);
+  const poster = (name, cls, w, h) => {
+    const f = document.createElement("figure");
+    f.className = cls;
+    f.setAttribute("aria-hidden", "true");
+    f.innerHTML = `<img src="assets/scenes/${name}.webp?v=20261123b" alt="" width="${w}" height="${h}" loading="lazy" decoding="async">`;
+    return f;
+  };
+
+  // 首頁：專案星系
+  const panel = $(".hero .hero-panel");
+  if (panel) {
+    const showPoster = () => {
+      if (panel.querySelector(".galaxy-poster")) return;
+      const f = poster("galaxy", "galaxy-poster", 600, 356);
+      const lbl = panel.querySelector(".panel-label");
+      lbl ? lbl.after(f) : panel.prepend(f);
+    };
+    if (can3D()) idle(() => import("./fx-galaxy.js?v=20261123b").then((m) => m.mount(panel, PROJECTS, CAT)).catch(showPoster));
+    else showPoster();
   }
 
-  /* ── 分類頁 3D 形象展示：頁首下方的寬版展示帶，條件同上 ── */
+  // 分類頁：頁首下方的寬版展示帶
   const SCENES = { "systems.html": "systems", "education.html": "education", "creator.html": "creator", "experiments.html": "experiments" };
   const curNav = $('.site-nav a[aria-current="page"]');
   const sceneName = curNav && SCENES[curNav.getAttribute("href")];
   const pageHero = $(".page-hero");
-  if (sceneName && pageHero && !reduce && !saveData && matchMedia("(min-width: 901px)").matches) {
-    let gl = null;
-    try { gl = document.createElement("canvas").getContext("webgl2"); } catch { /* 不支援 */ }
-    if (gl) {
-      const load = () => {
-        const band = document.createElement("section");
-        band.className = "scene-band";
-        band.setAttribute("aria-hidden", "true");
-        band.innerHTML = '<div class="container"></div>';
+  if (sceneName && pageHero) {
+    const band = document.createElement("section");
+    band.className = "scene-band";
+    band.setAttribute("aria-hidden", "true");
+    band.innerHTML = '<div class="container"></div>';
+    const showPoster = () => {
+      band.classList.add("is-poster");
+      band.firstChild.replaceChildren(poster(sceneName, "scene-poster", 1196, 456));
+      if (!band.isConnected) pageHero.after(band);
+    };
+    if (can3D()) {
+      idle(() => {
         pageHero.after(band);
-        import(`./scene-${sceneName}.js?v=20261122e`)
+        import(`./scene-${sceneName}.js?v=20261123b`)
           .then((m) => m.mount(band.firstChild, PROJECTS, CAT))
-          .catch(() => band.remove());
-      };
-      ("requestIdleCallback" in window) ? requestIdleCallback(load, { timeout: 1500 }) : setTimeout(load, 600);
-    }
+          .catch(showPoster);
+      });
+    } else showPoster();
   }
 })();

@@ -4,7 +4,7 @@
    ・硬碟（Polik Recovery）：碟片旋轉、讀寫臂擺動，四散的資料碎片在鎖定時飛回碟面重組
    ・網路拓撲（School IT Toolkit）：核心交換器 → 交換器 → AP／話機，封包沿線流動，故障節點被修復
    鎖定時其餘模組轉為 X 光半透明；左上角顯示訪客裝置的真實數據。 */
-import { THREE, ADD, mountScene } from "./fx-scene-core.js?v=20261122e";
+import { THREE, ADD, mountScene } from "./fx-scene-core.js?v=20261123b";
 
 const C = 0xa78bfa;         // 系統類主色（紫）
 const C2 = 0x67e8f9;        // 輔助色（青）

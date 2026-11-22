@@ -5,7 +5,7 @@
    ・錄影機（Screenrecorder Pro）：鎖定時 REC 急閃、取景框閃光、底片加速
    ・聲波球（Audio Visualizer 3D）：鎖定時劇烈律動、頻譜柱拉高
    ・手機（YouTube Shorts Embed）：鎖定時快速上滑、愛心往上飄 */
-import { THREE, ADD, NOISE, mountScene } from "./fx-scene-core.js?v=20261122e";
+import { THREE, ADD, NOISE, mountScene } from "./fx-scene-core.js?v=20261123b";
 
 const C = 0xf472b6, C2 = 0xa78bfa, C3 = 0x22d3ee;
 

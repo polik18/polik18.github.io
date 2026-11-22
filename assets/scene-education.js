@@ -7,7 +7,7 @@
    ・牆上作品（Class3D Gallery）：鎖定時畫框依序離牆翻轉展示，聚光燈亮起
    ・積木桌（Scratch AI Bridge）：漂浮積木拼成程式，小機器人跳起來
    ・老師的筆電＋浮空視窗（WebPad++）：程式碼逐行打出 */
-import { THREE, ADD, mountScene } from "./fx-scene-core.js?v=20261122e";
+import { THREE, ADD, mountScene } from "./fx-scene-core.js?v=20261123b";
 
 const C = 0x22d3ee;
 const PAL = [0xf9a8d4, 0xfcd34d, 0x86efac, 0x93c5fd, 0xfdba74, 0xc4b5fd, 0x5eead4, 0xfca5a5];
