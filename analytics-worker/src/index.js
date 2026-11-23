@@ -25,7 +25,8 @@ const TRACKED_PATHS = new Set([
   '/class3d-gallery/',
   '/class/exam.html',
   '/polik-recovery/',
-  '/ytshort/'
+  '/ytshort/',
+  '/3d-academy/'
 ]);
 
 export default {
@@ -114,6 +115,8 @@ function normalizePath(value) {
     return null;
   }
   if (path === '/index.html') path = '/';
+  // 3D 自學館的單元頁、影片頁一律算在子站首頁底下
+  if (path.startsWith('/3d-academy/')) path = '/3d-academy/';
   return TRACKED_PATHS.has(path) ? path : null;
 }
 
