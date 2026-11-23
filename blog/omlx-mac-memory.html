@@ -12,8 +12,10 @@
   <meta property="og:description" content="蘋果的 Apple Silicon（M 系列晶片）採用了革命性的 統一記憶體架構（Unified Memory Architecture, UMA） 。在傳統 PC 架構中，CPU 與獨立 GPU 各自擁有獨立的 RAM 與 VRAM；但在 Mac 上，CPU、GPU 與神經網路引擎（Neural ">
   <meta property="og:url" content="https://polik18.github.io/blog/omlx-mac-memory.html">
   <meta property="og:image" content="https://blogger.googleusercontent.com/img/a/AVvXsEgudu1s9krCmABkIl4fKMtniO8uZhMjtFLF9IV33253ZF7Oqa_haJe7I6E5GfX1vLIe4O7KlnDAWuBcaOJ0Fx1LoOiL2GE-kufR1gJ4To06dJSVOU9jqUAIfk0UsJZgv84YZKy3fG751y67-EV7elLYbMzjii5pHCTJ245C7quK9hx51D7f5RwTGW4Ca_M">
-  <link rel="icon" href="../assets/c-le-you-logo.jpg">
-  <link rel="stylesheet" href="../assets/portfolio.css?v=20261120c">
+  <link rel="icon" href="../assets/brand/favicon.svg?v=20261123" type="image/svg+xml">
+  <link rel="icon" href="../assets/brand/favicon-32.png?v=20261123" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png?v=20261123">
+  <link rel="stylesheet" href="../assets/portfolio.css?v=20261123c">
   <title>oMLX 記憶體溢位解法：Mac 32GB 跑 AI 必看！記憶體上限與 DFlash SSD 快取調優教學｜C樂遊</title>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "oMLX 記憶體溢位解法：Mac 32GB 跑 AI 必看！記憶體上限與 DFlash SSD 快取調優教學", "description": "蘋果的 Apple Silicon（M 系列晶片）採用了革命性的 統一記憶體架構（Unified Memory Architecture, UMA） 。在傳統 PC 架構中，CPU 與獨立 GPU 各自擁有獨立的 RAM 與 VRAM；但在 Mac 上，CPU、GPU 與神經網路引擎（Neural ", "datePublished": "2026-08-15", "dateModified": "2026-08-15", "author": {"@type": "Person", "name": "小黃老師"}, "publisher": {"@type": "Organization", "name": "C樂遊", "logo": {"@type": "ImageObject", "url": "https://polik18.github.io/assets/c-le-you-logo.jpg"}}, "mainEntityOfPage": "https://polik18.github.io/blog/omlx-mac-memory.html", "image": "https://blogger.googleusercontent.com/img/a/AVvXsEgudu1s9krCmABkIl4fKMtniO8uZhMjtFLF9IV33253ZF7Oqa_haJe7I6E5GfX1vLIe4O7KlnDAWuBcaOJ0Fx1LoOiL2GE-kufR1gJ4To06dJSVOU9jqUAIfk0UsJZgv84YZKy3fG751y67-EV7elLYbMzjii5pHCTJ245C7quK9hx51D7f5RwTGW4Ca_M"}</script>
   <style>
@@ -27,7 +29,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
-  <header class="site-header"><nav class="nav-shell" aria-label="主要導覽"><a class="brand" href="../"><span class="brand-mark" aria-hidden="true">P</span><span>Polik Projects<small>TOOLS FOR REAL WORK</small></span></a><div class="site-nav"><a href="../">總覽</a><a href="../education.html">教學現場</a><a href="../creator.html">內容創作</a><a href="../systems.html">系統診斷</a><a href="../experiments.html">互動實驗</a></div></nav></header>
+  <header class="site-header"><nav class="nav-shell" aria-label="主要導覽"><a class="brand" href="../"><span class="brand-logo" aria-hidden="true"><img class="brand-logo-d" src="../assets/brand/polik-header.svg?v=20261123" alt="" width="99" height="46"><img class="brand-logo-l" src="../assets/brand/polik-header-light.svg?v=20261123" alt="" width="99" height="46"><i class="brand-glint"></i></span><span class="brand-text"><span class="brand-vh">polik</span><small>TOOLS FOR<br>REAL WORK</small></span></a><div class="site-nav"><a href="../">總覽</a><a href="../education.html">教學現場</a><a href="../creator.html">內容創作</a><a href="../systems.html">系統診斷</a><a href="../experiments.html">互動實驗</a></div></nav></header>
   <main id="main">
     <section class="page-hero"><div class="container"><div class="breadcrumb"><a href="../">專案總覽</a> / <a href="../#blog">C樂遊文章精選</a></div><h1>oMLX 記憶體溢位解法：Mac 32GB 跑 AI 必看！記憶體上限與 DFlash SSD 快取調優教學</h1><p class="post-meta">作者：小黃老師（C樂遊）・發表於 2026-08-15</p></div></section>
     <article class="post-body">

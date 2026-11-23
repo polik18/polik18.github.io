@@ -12,8 +12,10 @@
   <meta property="og:description" content="公司電腦汰換或退出企業網域後，系統時間卻越走越慢，連開個網頁都跳出「您的連線不是私人連線」的憑證警告？想手動調整卻發現權限不足，連控制台裡的「網際網路時間」分頁都憑空消失！別擔心，這篇手把手教學將帶你免靠網域管理員，僅用本機管理員權限，搭配一鍵修復批次檔，三分鐘徹底解除校時鎖定。">
   <meta property="og:url" content="https://polik18.github.io/blog/windows-time-sync-ad.html">
   <meta property="og:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjhgTRgPfjQEgYvL6DKiVG2AnChdmA_K-bArSOnxA3mij4mPk3kyW_q2WcAZl9zOBnyPKKdDuVeProjgpDGiF9ZLRuii6O_kYc_utkSEWlpZn2t6ZkEtQzy2NQuutg_6idREwkkfJ9P4FJmODB61O5FaxBc01jlQopfUQrKziLrS8Ccmu-ytJErlGts31k/w640-h350/Gemini_Generated_Image_53r2m253r2m253r2.jpeg">
-  <link rel="icon" href="../assets/c-le-you-logo.jpg">
-  <link rel="stylesheet" href="../assets/portfolio.css?v=20261120c">
+  <link rel="icon" href="../assets/brand/favicon.svg?v=20261123" type="image/svg+xml">
+  <link rel="icon" href="../assets/brand/favicon-32.png?v=20261123" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png?v=20261123">
+  <link rel="stylesheet" href="../assets/portfolio.css?v=20261123c">
   <title>Windows 時間不同步？脫離 AD 網域「網際網路時間」消失一鍵修復（附 .bat 批次檔）｜C樂遊</title>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Windows 時間不同步？脫離 AD 網域「網際網路時間」消失一鍵修復（附 .bat 批次檔）", "description": "公司電腦汰換或退出企業網域後，系統時間卻越走越慢，連開個網頁都跳出「您的連線不是私人連線」的憑證警告？想手動調整卻發現權限不足，連控制台裡的「網際網路時間」分頁都憑空消失！別擔心，這篇手把手教學將帶你免靠網域管理員，僅用本機管理員權限，搭配一鍵修復批次檔，三分鐘徹底解除校時鎖定。", "datePublished": "2026-11-16", "dateModified": "2026-11-16", "author": {"@type": "Person", "name": "小黃老師"}, "publisher": {"@type": "Organization", "name": "C樂遊", "logo": {"@type": "ImageObject", "url": "https://polik18.github.io/assets/c-le-you-logo.jpg"}}, "mainEntityOfPage": "https://polik18.github.io/blog/windows-time-sync-ad.html", "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjhgTRgPfjQEgYvL6DKiVG2AnChdmA_K-bArSOnxA3mij4mPk3kyW_q2WcAZl9zOBnyPKKdDuVeProjgpDGiF9ZLRuii6O_kYc_utkSEWlpZn2t6ZkEtQzy2NQuutg_6idREwkkfJ9P4FJmODB61O5FaxBc01jlQopfUQrKziLrS8Ccmu-ytJErlGts31k/w640-h350/Gemini_Generated_Image_53r2m253r2m253r2.jpeg"}</script>
   <style>
@@ -27,7 +29,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
-  <header class="site-header"><nav class="nav-shell" aria-label="主要導覽"><a class="brand" href="../"><span class="brand-mark" aria-hidden="true">P</span><span>Polik Projects<small>TOOLS FOR REAL WORK</small></span></a><div class="site-nav"><a href="../">總覽</a><a href="../education.html">教學現場</a><a href="../creator.html">內容創作</a><a href="../systems.html">系統診斷</a><a href="../experiments.html">互動實驗</a></div></nav></header>
+  <header class="site-header"><nav class="nav-shell" aria-label="主要導覽"><a class="brand" href="../"><span class="brand-logo" aria-hidden="true"><img class="brand-logo-d" src="../assets/brand/polik-header.svg?v=20261123" alt="" width="99" height="46"><img class="brand-logo-l" src="../assets/brand/polik-header-light.svg?v=20261123" alt="" width="99" height="46"><i class="brand-glint"></i></span><span class="brand-text"><span class="brand-vh">polik</span><small>TOOLS FOR<br>REAL WORK</small></span></a><div class="site-nav"><a href="../">總覽</a><a href="../education.html">教學現場</a><a href="../creator.html">內容創作</a><a href="../systems.html">系統診斷</a><a href="../experiments.html">互動實驗</a></div></nav></header>
   <main id="main">
     <section class="page-hero"><div class="container"><div class="breadcrumb"><a href="../">專案總覽</a> / <a href="../#blog">C樂遊文章精選</a></div><h1>Windows 時間不同步？脫離 AD 網域「網際網路時間」消失一鍵修復（附 .bat 批次檔）</h1><p class="post-meta">作者：小黃老師（C樂遊）・發表於 2026-11-16</p></div></section>
     <article class="post-body">

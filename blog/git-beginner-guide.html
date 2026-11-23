@@ -12,8 +12,10 @@
   <meta property="og:description" content="寫程式最怕什麼？不是遇到 Bug，而是修改後才發現原本的版本比較好，卻再也找不回來！如果你的電腦裡曾出現「最終版」、「最終版2」、「真的最終版」等資料夾，那麼 Git 絕對值得認識。這篇文章將用生活化的比喻，帶你一次搞懂 Git、Repository、Commit、Branch 與 GitHub 的">
   <meta property="og:url" content="https://polik18.github.io/blog/git-beginner-guide.html">
   <meta property="og:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhJLpQCCz6wl-MLIz7mSRIJqEqyz7JAspTBJf72Psic-slJCUz-F_0ebaXBzknCgNI-vXa4JhByHA8UyCj-1vFv8Wxg30Q8Mk90E_aD7Ayg84CBBNUI2E1deFhXsjPwcLIucezhmZGtIuLSw2wEUVeZuzCx0_0TFZVRLFeBAm7StDMH7w2PjGRSk6XCH3A/w640-h360/%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E5%85%A5%E9%96%80%EF%BC%9A%E6%9C%AA%E4%BE%86%20Git%20%E7%B6%B2%E7%B5%A1.png">
-  <link rel="icon" href="../assets/c-le-you-logo.jpg">
-  <link rel="stylesheet" href="../assets/portfolio.css?v=20261120c">
+  <link rel="icon" href="../assets/brand/favicon.svg?v=20261123" type="image/svg+xml">
+  <link rel="icon" href="../assets/brand/favicon-32.png?v=20261123" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png?v=20261123">
+  <link rel="stylesheet" href="../assets/portfolio.css?v=20261123c">
   <title>Git 是什麼？Git、Repo、Commit、GitHub 與常用指令教學｜新手入門指南｜C樂遊</title>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Git 是什麼？Git、Repo、Commit、GitHub 與常用指令教學｜新手入門指南", "description": "寫程式最怕什麼？不是遇到 Bug，而是修改後才發現原本的版本比較好，卻再也找不回來！如果你的電腦裡曾出現「最終版」、「最終版2」、「真的最終版」等資料夾，那麼 Git 絕對值得認識。這篇文章將用生活化的比喻，帶你一次搞懂 Git、Repository、Commit、Branch 與 GitHub 的", "datePublished": "2026-11-12", "dateModified": "2026-11-12", "author": {"@type": "Person", "name": "小黃老師"}, "publisher": {"@type": "Organization", "name": "C樂遊", "logo": {"@type": "ImageObject", "url": "https://polik18.github.io/assets/c-le-you-logo.jpg"}}, "mainEntityOfPage": "https://polik18.github.io/blog/git-beginner-guide.html", "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhJLpQCCz6wl-MLIz7mSRIJqEqyz7JAspTBJf72Psic-slJCUz-F_0ebaXBzknCgNI-vXa4JhByHA8UyCj-1vFv8Wxg30Q8Mk90E_aD7Ayg84CBBNUI2E1deFhXsjPwcLIucezhmZGtIuLSw2wEUVeZuzCx0_0TFZVRLFeBAm7StDMH7w2PjGRSk6XCH3A/w640-h360/%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E5%85%A5%E9%96%80%EF%BC%9A%E6%9C%AA%E4%BE%86%20Git%20%E7%B6%B2%E7%B5%A1.png"}</script>
   <style>
@@ -27,7 +29,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
-  <header class="site-header"><nav class="nav-shell" aria-label="主要導覽"><a class="brand" href="../"><span class="brand-mark" aria-hidden="true">P</span><span>Polik Projects<small>TOOLS FOR REAL WORK</small></span></a><div class="site-nav"><a href="../">總覽</a><a href="../education.html">教學現場</a><a href="../creator.html">內容創作</a><a href="../systems.html">系統診斷</a><a href="../experiments.html">互動實驗</a></div></nav></header>
+  <header class="site-header"><nav class="nav-shell" aria-label="主要導覽"><a class="brand" href="../"><span class="brand-logo" aria-hidden="true"><img class="brand-logo-d" src="../assets/brand/polik-header.svg?v=20261123" alt="" width="99" height="46"><img class="brand-logo-l" src="../assets/brand/polik-header-light.svg?v=20261123" alt="" width="99" height="46"><i class="brand-glint"></i></span><span class="brand-text"><span class="brand-vh">polik</span><small>TOOLS FOR<br>REAL WORK</small></span></a><div class="site-nav"><a href="../">總覽</a><a href="../education.html">教學現場</a><a href="../creator.html">內容創作</a><a href="../systems.html">系統診斷</a><a href="../experiments.html">互動實驗</a></div></nav></header>
   <main id="main">
     <section class="page-hero"><div class="container"><div class="breadcrumb"><a href="../">專案總覽</a> / <a href="../#blog">C樂遊文章精選</a></div><h1>Git 是什麼？Git、Repo、Commit、GitHub 與常用指令教學｜新手入門指南</h1><p class="post-meta">作者：小黃老師（C樂遊）・發表於 2026-11-12</p></div></section>
     <article class="post-body">

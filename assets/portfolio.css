@@ -202,6 +202,35 @@ img { max-width: 100%; }
 
 @keyframes brand-spin { to { --spin: 360deg; } }
 
+/* ── polik 品牌標誌（日全食鑽石環 p）── */
+.brand-logo { position: relative; display: block; flex: none; height: 46px; }
+.brand-logo img { display: block; height: 46px; width: auto; }
+.brand-logo-l { display: none !important; }
+:root[data-theme="light"] .brand-logo-d { display: none !important; }
+:root[data-theme="light"] .brand-logo-l { display: block !important; }
+.brand-logo::before, .brand-logo::after {
+  content: ""; position: absolute; inset: -6px -9px; pointer-events: none;
+  border: 1.5px solid #fbbf24; opacity: 0; transform: scale(1.22);
+  transition: opacity .22s, transform .32s cubic-bezier(.2,.8,.2,1);
+  clip-path: polygon(0 0,9px 0,9px 1.5px,1.5px 1.5px,1.5px 9px,0 9px,0 0, 100% 100%,calc(100% - 9px) 100%,calc(100% - 9px) calc(100% - 1.5px),calc(100% - 1.5px) calc(100% - 1.5px),calc(100% - 1.5px) calc(100% - 9px),100% calc(100% - 9px),100% 100%);
+}
+.brand-logo::after { transform: scale(1.22) scaleX(-1); }
+.brand:hover .brand-logo::before, .brand:focus-visible .brand-logo::before { opacity: 1; transform: scale(1); }
+.brand:hover .brand-logo::after, .brand:focus-visible .brand-logo::after { opacity: 1; transform: scaleX(-1); }
+.brand-glint {
+  position: absolute; left: 28.99%; top: 33.47%; width: 22px; height: 22px; margin: -11px;
+  border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, #fff 0, rgba(255,248,220,.55) 32%, transparent 70%);
+  animation: brand-glint 5.5s ease-in-out 1.2s infinite;
+}
+.brand:hover .brand-glint { animation-duration: 1.4s; }
+@keyframes brand-glint { 0%,72%,100% { opacity: 0; transform: scale(.5); } 80% { opacity: 1; transform: scale(1.25); } 88% { opacity: .35; transform: scale(.9); } }
+.brand-text { display: flex; align-items: center; height: 26px; padding-left: 12px; border-left: 1px solid var(--line-strong); }
+.brand-text small { margin-top: 0; line-height: 1.25; font-size: 0.56rem; }
+.brand-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 560px) { .brand-text { display: none; } }
+@media (prefers-reduced-motion: reduce) { .brand-glint { animation: none; } .brand-logo::before, .brand-logo::after { transition: none; } }
+
 .brand small {
   display: block;
   margin-top: -2px;

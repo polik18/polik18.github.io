@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>polik 品牌識別</title>
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#05070d;--panel:#0b1020;--line:#1b2440;--ink:#eef2f9;--mute:#8a97ad;
+  --sun:#fbbf24;--edu:#22d3ee;--cre:#f472b6;--sys:#a78bfa;--lab:#a3e635;
+  --paper:#f4f1ea;--paper-ink:#0b1220;
+  --font:"Space Grotesk",Inter,ui-sans-serif,system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--font);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+.eyebrow{font:12px/1 var(--mono);letter-spacing:.24em;color:var(--sun);text-transform:uppercase;margin:0 0 14px}
+h1,h2{margin:0 0 12px;line-height:1.25}
+h2{font-size:clamp(24px,3vw,32px)}
+p.lead{color:var(--mute);max-width:720px;margin:0 0 28px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g5{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;position:relative;overflow:hidden}
+.card.paper{background:var(--paper);color:var(--paper-ink);border-color:#e2dccf}
+.cap{font:12px/1.5 var(--mono);color:var(--mute);margin-top:12px;letter-spacing:.04em}
+.paper .cap{color:#6b6458}
+
+/* hero */
+.hero{padding:72px 0 56px;text-align:center;background:radial-gradient(ellipse at 50% 30%,#141c38 0,transparent 60%)}
+.hero img{width:min(720px,100%);margin:0 auto 28px}
+.hero p{color:var(--mute);margin:0 auto;max-width:640px}
+
+/* concept */
+.step{display:flex;flex-direction:column;align-items:center;text-align:center}
+.step svg{width:120px;height:120px;margin-bottom:12px}
+.step h3{margin:0 0 6px;font-size:18px}
+.step p{margin:0;color:var(--mute);font-size:14px}
+
+/* header mock + hover lock */
+.mock-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;border-radius:12px;border:1px solid var(--line);background:rgba(8,12,24,.85)}
+.paper .mock-head{background:#fffdf8;border-color:#e2dccf}
+.mock-head nav{display:flex;gap:14px;font-size:13px;color:var(--mute);flex-wrap:wrap;justify-content:flex-end}
+.paper .mock-head nav{color:#5d6675}
+.logo{position:relative;display:inline-flex;align-items:center;padding:6px 8px;cursor:pointer}
+.logo{flex:none}.logo img{height:40px;width:auto;max-width:none}
+.logo::before,.logo::after{content:"";position:absolute;inset:0;border:1.5px solid var(--sun);opacity:0;transition:.25s cubic-bezier(.2,.8,.2,1);transform:scale(1.25);
+  clip-path:polygon(0 0,10px 0,10px 1.5px,1.5px 1.5px,1.5px 10px,0 10px, 0 100%,0 calc(100% - 10px),1.5px calc(100% - 10px),1.5px calc(100% - 1.5px),10px calc(100% - 1.5px),10px 100%,0 100%)}
+.logo::after{transform:scale(1.25) rotate(180deg)}
+.logo:hover::before,.logo:focus-visible::before{opacity:1;transform:scale(1)}
+.logo:hover::after,.logo:focus-visible::after{opacity:1;transform:rotate(180deg)}
+.lockhint{font:11px/1 var(--mono);color:var(--sun);letter-spacing:.2em;opacity:.7}
+
+/* blog byline */
+.byline{display:flex;align-items:center;gap:14px}
+.byline img{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px #e2dccf}
+.byline b{display:block;font-size:15px}
+.byline span{font-size:13px;color:#6b6458}
+.foot-sig{margin-top:18px;padding-top:14px;border-top:1px dashed #d8d1c2;font:12px/1 var(--mono);color:#8a8272;display:flex;align-items:center;gap:8px}
+.foot-sig img{height:16px}
+
+/* browser tab */
+.tabs{display:flex;gap:6px;align-items:flex-end;padding:10px 10px 0;border-radius:10px 10px 0 0}
+.tab{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:9px 9px 0 0;font-size:13px;max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab img{width:16px;height:16px;flex:none}
+.tabs.l{background:#dfe3ea}.tabs.l .tab.on{background:#fff;color:#1f2937}.tabs.l .tab{color:#4b5563}
+.tabs.d{background:#1f2023}.tabs.d .tab.on{background:#35363a;color:#e8eaed}.tabs.d .tab{color:#9aa0a6}
+.tab .dot{width:16px;height:16px;border-radius:4px;background:#9ca3af55;flex:none}
+
+/* phone */
+.phone{width:240px;margin:0 auto;aspect-ratio:9/17;border-radius:34px;padding:34px 18px;background:linear-gradient(160deg,#1c2a52,#3a1f4e 60%,#0e1222);border:6px solid #111;display:grid;grid-template-columns:repeat(4,1fr);gap:16px 12px;align-content:start}
+.app{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px;color:#fff}
+.app i{width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,.18)}
+.app img{width:42px;height:42px;border-radius:11px}
+
+/* social card */
+.share{max-width:520px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#11151f}
+.share div{padding:12px 14px}
+.share small{color:var(--mute);font:12px/1 var(--mono);letter-spacing:.08em}
+.share b{display:block;margin-top:6px}
+
+/* category */
+.cat{text-align:center}
+.cat img{width:120px;margin:0 auto}
+.cat b{display:block;margin-top:6px}
+.cat code{font:12px var(--mono);color:var(--mute)}
+
+/* palette */
+.sw{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.sw i{display:block;height:84px}
+.sw div{padding:10px 12px;font-size:13px;background:var(--panel)}
+.sw code{display:block;font:12px var(--mono);color:var(--mute)}
+
+/* type */
+.type .big{font-size:44px;font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.type .mono{font:15px/1.6 var(--mono);color:var(--edu)}
+
+/* rules */
+.space{position:relative;padding:28px;background:repeating-linear-gradient(45deg,#fbbf2414 0 6px,transparent 6px 12px);border:1px dashed #fbbf2466;border-radius:8px;display:inline-block}
+.space img{height:90px;width:auto;background:var(--bg)}
+.sizes{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap}
+.sizes figure{margin:0;text-align:center}
+.sizes figcaption{font:11px var(--mono);color:var(--mute);margin-top:6px}
+.dont{position:relative}
+.dont .x{position:absolute;top:10px;right:12px;font:700 13px var(--mono);color:#f87171}
+.dont .box{height:110px;display:flex;align-items:center;justify-content:center}
+.dont img{height:80px;width:auto}
+
+/* motion */
+@keyframes glint{0%,70%,100%{opacity:.0;transform:scale(.6)}78%{opacity:1;transform:scale(1.15)}86%{opacity:.4;transform:scale(.9)}}
+.motion{position:relative;width:180px;margin:0 auto}
+.motion .g{position:absolute;left:66.7%;top:31.3%;width:46px;height:46px;margin:-23px;border-radius:50%;background:radial-gradient(circle,#fff 0,#fff8dc55 35%,transparent 70%);animation:glint 4.5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.motion .g{animation:none;opacity:.6}.logo::before,.logo::after{transition:none}}
+
+footer{padding:40px 0 60px;color:var(--mute);font-size:13px;text-align:center;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Brand Identity · v1 draft</p>
+    <img src="assets/brand/polik-wordmark.svg" alt="polik 標誌">
+    <p>小寫 p 的圓，就是日全食最亮的那一刻——「鑽石環」。<br>被遮住的太陽，邊緣迸出一點光：那是學生突然懂了的瞬間，也是每個專案被點亮的時刻。</p>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <p class="eyebrow">01 · Concept</p>
+    <h2>從字母到日食</h2>
+    <p class="lead">三層意思疊在同一個 p 上：字母、天體、HUD 介面。每一個元素都有出處，不是裝飾。</p>
+    <div class="grid g3">
+      <div class="card step">
+        <svg viewBox="0 0 120 120"><circle cx="64" cy="52" r="26" fill="none" stroke="#eef2f9" stroke-width="8"/><rect x="34" y="52" width="8" height="58" fill="#eef2f9"/></svg>
+        <h3>字母 p</h3><p>幾何圓碗＋直線，和 o 同尺寸，構成字樣節奏。</p>
+      </div>
+      <div class="card step">
+        <svg viewBox="0 0 120 120"><circle cx="64" cy="52" r="26" fill="#05070d" stroke="#fbbf24" stroke-width="8"/><circle cx="64" cy="52" r="34" fill="none" stroke="#fbbf24" stroke-opacity=".25" stroke-width="6" stroke-dasharray="1 3"/><rect x="34" y="52" width="8" height="58" fill="#eef2f9"/></svg>
+        <h3>日冕與月面</h3><p>碗變成金色日冕，內部是月面；呼應首頁太陽的日珥。</p>
+      </div>
+      <div class="card step">
+        <svg viewBox="0 0 120 120"><circle cx="64" cy="52" r="26" fill="#05070d" stroke="#fbbf24" stroke-width="8"/><circle cx="83.3" cy="34.6" r="11" fill="#fff" opacity=".25"/><circle cx="83.3" cy="34.6" r="4.5" fill="#fff"/><path d="M34 112V52h8v60" fill="#eef2f9"/><path d="M14 14h12M14 14v12M106 14H94M106 14v12" stroke="#fbbf24" stroke-width="2" fill="none"/></svg>
+        <h3>鑽石亮點＋HUD</h3><p>行星化為鑽石；l、k 頂端與 p 底部 45° 切角，i 點是菱形準星。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">02 · In Context</p>
+    <h2>放進實際情境</h2>
+    <p class="lead">網站頁首（滑鼠移上去會出現鎖定框）、部落格署名、瀏覽器分頁、手機主畫面、社群分享卡。</p>
+    <div class="grid g2">
+      <div class="card">
+        <div class="mock-head">
+          <a class="logo" tabindex="0"><img src="assets/brand/polik-wordmark.svg" alt="polik"></a>
+          <nav><span>教學現場</span><span>內容創作</span><span>系統診斷</span><span>互動實驗</span></nav>
+        </div>
+        <p class="cap">主站頁首 · 深色 <span class="lockhint">HOVER ▸ LOCK</span></p>
+      </div>
+      <div class="card paper">
+        <div class="mock-head">
+          <a class="logo" tabindex="0"><img src="assets/brand/polik-wordmark-light.svg" alt="polik"></a>
+          <nav><span>教學現場</span><span>內容創作</span><span>系統診斷</span><span>互動實驗</span></nav>
+        </div>
+        <p class="cap">主站頁首 · 淺色</p>
+      </div>
+      <div class="card paper">
+        <div class="byline"><img src="assets/brand/apple-touch-icon.png" alt=""><div><b>小黃老師（C樂遊）</b><span>發表於 2026-11-22 · polik blog</span></div></div>
+        <div class="foot-sig"><img src="assets/brand/polik-mark-light.svg" alt="">a polik project</div>
+        <p class="cap">部落格作者署名＋頁尾簽名：C樂遊 保留為筆名</p>
+      </div>
+      <div class="card">
+        <div class="tabs l"><div class="tab on"><img src="assets/brand/favicon-32.png" alt="">polik 專案展示｜教學、創作…</div><div class="tab"><span class="dot"></span>新分頁</div></div>
+        <div class="tabs d" style="margin-top:10px"><div class="tab on"><img src="assets/brand/favicon-32.png" alt="">Git 新手入門指南｜C樂遊</div><div class="tab"><span class="dot"></span>新分頁</div></div>
+        <p class="cap">分頁小圖示：深色圓角磁磚，淺色／深色分頁列都清楚</p>
+      </div>
+      <div class="card">
+        <div class="phone">
+          <div class="app"><i></i>相機</div><div class="app"><i></i>天氣</div><div class="app"><i></i>地圖</div><div class="app"><i></i>音樂</div>
+          <div class="app"><i></i>筆記</div><div class="app"><img src="assets/brand/apple-touch-icon.png" alt="">polik</div><div class="app"><i></i>時鐘</div><div class="app"><i></i>設定</div>
+        </div>
+        <p class="cap">加到主畫面（apple-touch-icon 180px）</p>
+      </div>
+      <div class="card">
+        <div class="share"><img src="assets/brand/polik-og.png" alt="polik 社群分享圖"><div><small>POLIK18.GITHUB.IO</small><b>polik 專案展示｜教學、創作與系統工具總覽</b></div></div>
+        <p class="cap">社群分享卡（og:image 1200×630）</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">03 · Categories</p>
+    <h2>四大類變體</h2>
+    <p class="lead">太陽永遠是金色，只有日冕下緣的尾色換成分類色——一眼分得出，又不破壞主標誌。用在分類頁與 polik-shell 子專案浮動列。</p>
+    <div class="grid g5">
+      <div class="card cat"><img src="assets/brand/polik-mark.svg" alt=""><b>主品牌</b><code>#ea580c</code></div>
+      <div class="card cat"><img src="assets/brand/polik-mark-edu.svg" alt=""><b>教學現場</b><code>#22d3ee</code></div>
+      <div class="card cat"><img src="assets/brand/polik-mark-cre.svg" alt=""><b>內容創作</b><code>#f472b6</code></div>
+      <div class="card cat"><img src="assets/brand/polik-mark-sys.svg" alt=""><b>系統診斷</b><code>#a78bfa</code></div>
+      <div class="card cat"><img src="assets/brand/polik-mark-lab.svg" alt=""><b>互動實驗</b><code>#a3e635</code></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">04 · Color &amp; Type</p>
+    <h2>色彩與字型</h2>
+    <p class="lead">金色只屬於太陽；整個畫面只能有一個金色焦點。</p>
+    <div class="grid g5">
+      <div class="sw"><i style="background:linear-gradient(135deg,#fffbea,#fbbf24 55%,#ea580c)"></i><div>日冕金<code>#FBBF24</code></div></div>
+      <div class="sw"><i style="background:#05070d"></i><div>深空<code>#05070D</code></div></div>
+      <div class="sw"><i style="background:#eef2f9"></i><div>星光白<code>#EEF2F9</code></div></div>
+      <div class="sw"><i style="background:#f4f1ea"></i><div>暖紙<code>#F4F1EA</code></div></div>
+      <div class="sw"><i style="background:#0b1220"></i><div>墨<code>#0B1220</code></div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card type"><div class="big">教學、創作與系統工具</div><p class="cap">標題 · Space Grotesk ＋ PingFang TC／Noto Sans TC</p></div>
+      <div class="card type"><div class="mono">LOCKED ▸ polik/systems<br>YIELD 98.2% · 12 CORES</div><p class="cap">數據／HUD · JetBrains Mono</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">05 · Rules</p>
+    <h2>使用規範</h2>
+    <div class="grid g2">
+      <div class="card"><div class="space"><img src="assets/brand/polik-wordmark.svg" alt=""></div><p class="cap">留白：四周至少保留「鑽石亮點」直徑的 2 倍</p></div>
+      <div class="card"><div class="sizes">
+        <figure><img src="assets/brand/favicon-16.png" width="16" height="16" alt=""><figcaption>16</figcaption></figure>
+        <figure><img src="assets/brand/favicon-32.png" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        <figure><img src="assets/brand/polik-mark.svg" style="height:48px;width:auto" alt=""><figcaption>48</figcaption></figure>
+        <figure><img src="assets/brand/polik-wordmark.svg" style="height:28px;width:auto" alt=""><figcaption>字樣最小 28px 高</figcaption></figure>
+        <figure style="color:#eef2f9"><img src="assets/brand/polik-mono.svg" style="height:48px;width:auto;filter:invert(1)" alt=""><figcaption>單色</figcaption></figure>
+      </div><p class="cap">32px 以下改用磁磚版；印章、浮水印用單色版</p></div>
+    </div>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card dont"><span class="x">✕</span><div class="box"><img src="assets/brand/polik-mark.svg" style="transform:scaleX(1.5)" alt=""></div><p class="cap">不要拉伸變形</p></div>
+      <div class="card dont"><span class="x">✕</span><div class="box"><img src="assets/brand/polik-mark.svg" style="filter:hue-rotate(160deg)" alt=""></div><p class="cap">太陽不換色（分類只換尾色）</p></div>
+      <div class="card dont paper"><span class="x">✕</span><div class="box"><img src="assets/brand/polik-mono.svg" style="opacity:.25" alt=""></div><p class="cap">不要降低透明度當背景紋</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">06 · Motion</p>
+    <h2>動態</h2>
+    <p class="lead">鑽石亮點每隔幾秒閃一下，像日食的那一瞬；滑鼠移上頁首標誌時出現 HUD 鎖定框。開啟「減少動態效果」時全部靜止。</p>
+    <div class="card"><div class="motion"><img src="assets/brand/polik-mark.svg" alt=""><span class="g"></span></div></div>
+  </div>
+</section>
+</main>
+
+<footer>polik brand identity · v1 draft · 原始檔由 tools/brand/build.py 產生</footer>
+</body>
+</html>

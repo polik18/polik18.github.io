@@ -12,8 +12,10 @@
   <meta property="og:description" content="身為學校的系統管理師，每天面對的除了伺服器還有各種突發狀況。這回體育辦公室老師的求救，看似簡單卻讓人傷透腦筋：LINE 文字傳送正常，但只要傳檔案、照片、影片就狂轉圈圈最後失敗。這篇血淚甘苦談，記錄了我們如何抽絲剝繭，揪出網路傳輸中的「大封包黑洞」，並在不影響全校師生情況下，完美解決 MTU 限制問">
   <meta property="og:url" content="https://polik18.github.io/blog/line-file-transfer-mss-clamping.html">
   <meta property="og:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgaU1wbqHHC4FG4FMhEO7SmlVp_nr619dKJHahghvOPG-cnXdWhjKjc_mGfFOwo7kwoBwrUSip3BR03Qg2D4oPX7H0GPbq3g4ji8v_TlGITW9h-RRXfE70kKuLJBAaZPeA3rcR_0Urt34feWak9xwRkI8oa2fFBDxGc06fd61rvC6b8l6QGpV-R1Ri2s-g/w640-h358/Gemini_Generated_Image_9xbhse9xbhse9xbh%20(1).jpeg">
-  <link rel="icon" href="../assets/c-le-you-logo.jpg">
-  <link rel="stylesheet" href="../assets/portfolio.css?v=20261120c">
+  <link rel="icon" href="../assets/brand/favicon.svg?v=20261123" type="image/svg+xml">
+  <link rel="icon" href="../assets/brand/favicon-32.png?v=20261123" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png?v=20261123">
+  <link rel="stylesheet" href="../assets/portfolio.css?v=20261123c">
   <title>LINE 無法傳送檔案與照片？系管師實錄：用防火牆 MSS Clamping 破解 MTU 1480 封包黑洞｜C樂遊</title>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "LINE 無法傳送檔案與照片？系管師實錄：用防火牆 MSS Clamping 破解 MTU 1480 封包黑洞", "description": "身為學校的系統管理師，每天面對的除了伺服器還有各種突發狀況。這回體育辦公室老師的求救，看似簡單卻讓人傷透腦筋：LINE 文字傳送正常，但只要傳檔案、照片、影片就狂轉圈圈最後失敗。這篇血淚甘苦談，記錄了我們如何抽絲剝繭，揪出網路傳輸中的「大封包黑洞」，並在不影響全校師生情況下，完美解決 MTU 限制問", "datePublished": "2026-11-16", "dateModified": "2026-11-16", "author": {"@type": "Person", "name": "小黃老師"}, "publisher": {"@type": "Organization", "name": "C樂遊", "logo": {"@type": "ImageObject", "url": "https://polik18.github.io/assets/c-le-you-logo.jpg"}}, "mainEntityOfPage": "https://polik18.github.io/blog/line-file-transfer-mss-clamping.html", "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgaU1wbqHHC4FG4FMhEO7SmlVp_nr619dKJHahghvOPG-cnXdWhjKjc_mGfFOwo7kwoBwrUSip3BR03Qg2D4oPX7H0GPbq3g4ji8v_TlGITW9h-RRXfE70kKuLJBAaZPeA3rcR_0Urt34feWak9xwRkI8oa2fFBDxGc06fd61rvC6b8l6QGpV-R1Ri2s-g/w640-h358/Gemini_Generated_Image_9xbhse9xbhse9xbh%20(1).jpeg"}</script>
   <style>
@@ -27,7 +29,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
-  <header class="site-header"><nav class="nav-shell" aria-label="主要導覽"><a class="brand" href="../"><span class="brand-mark" aria-hidden="true">P</span><span>Polik Projects<small>TOOLS FOR REAL WORK</small></span></a><div class="site-nav"><a href="../">總覽</a><a href="../education.html">教學現場</a><a href="../creator.html">內容創作</a><a href="../systems.html">系統診斷</a><a href="../experiments.html">互動實驗</a></div></nav></header>
+  <header class="site-header"><nav class="nav-shell" aria-label="主要導覽"><a class="brand" href="../"><span class="brand-logo" aria-hidden="true"><img class="brand-logo-d" src="../assets/brand/polik-header.svg?v=20261123" alt="" width="99" height="46"><img class="brand-logo-l" src="../assets/brand/polik-header-light.svg?v=20261123" alt="" width="99" height="46"><i class="brand-glint"></i></span><span class="brand-text"><span class="brand-vh">polik</span><small>TOOLS FOR<br>REAL WORK</small></span></a><div class="site-nav"><a href="../">總覽</a><a href="../education.html">教學現場</a><a href="../creator.html">內容創作</a><a href="../systems.html">系統診斷</a><a href="../experiments.html">互動實驗</a></div></nav></header>
   <main id="main">
     <section class="page-hero"><div class="container"><div class="breadcrumb"><a href="../">專案總覽</a> / <a href="../#blog">C樂遊文章精選</a></div><h1>LINE 無法傳送檔案與照片？系管師實錄：用防火牆 MSS Clamping 破解 MTU 1480 封包黑洞</h1><p class="post-meta">作者：小黃老師（C樂遊）・發表於 2026-11-16</p></div></section>
     <article class="post-body">

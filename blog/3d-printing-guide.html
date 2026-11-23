@@ -12,8 +12,10 @@
   <meta property="og:description" content="如果把實體物件比喻為人體，那麼 3D 建模（3D Modeling） 就是在電腦的虛擬三維空間（X、Y、Z 軸）中，替物體塑造骨架、皮膚與形體的過程。在電腦螢幕裡，無論看起來多逼真滑順的模型，本質上都是由無數個最基礎的幾何元素所組成： 頂點（Vertices） 相連形成 邊（Edges） ，邊再圍閉">
   <meta property="og:url" content="https://polik18.github.io/blog/3d-printing-guide.html">
   <meta property="og:image" content="https://blogger.googleusercontent.com/img/a/AVvXsEhPxEtYZdmxAeLz1TxFjc-g0Lmz5fwmg3GOpOlV2ievQktdizwN0J7xUN2ED68JiYBAZFwp4fda8JMEeVhBkjpC40IksKNHWGKUbvjw6pvG2_K8yHku4wQP7AzDyLIQP823c4WaRzoOBQvvRx77-p9L5saZYDeluGbLCFc8lSchQw2QItyKFhL_JM_gSps=w640-h350">
-  <link rel="icon" href="../assets/c-le-you-logo.jpg">
-  <link rel="stylesheet" href="../assets/portfolio.css?v=20261120c">
+  <link rel="icon" href="../assets/brand/favicon.svg?v=20261123" type="image/svg+xml">
+  <link rel="icon" href="../assets/brand/favicon-32.png?v=20261123" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png?v=20261123">
+  <link rel="stylesheet" href="../assets/portfolio.css?v=20261123c">
   <title>【3D列印新手全指南】從 3D 建模到 Blender 實戰：技術原理、材料挑選與未來應用完整解析｜C樂遊</title>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "【3D列印新手全指南】從 3D 建模到 Blender 實戰：技術原理、材料挑選與未來應用完整解析", "description": "如果把實體物件比喻為人體，那麼 3D 建模（3D Modeling） 就是在電腦的虛擬三維空間（X、Y、Z 軸）中，替物體塑造骨架、皮膚與形體的過程。在電腦螢幕裡，無論看起來多逼真滑順的模型，本質上都是由無數個最基礎的幾何元素所組成： 頂點（Vertices） 相連形成 邊（Edges） ，邊再圍閉", "datePublished": "2026-09-07", "dateModified": "2026-09-07", "author": {"@type": "Person", "name": "小黃老師"}, "publisher": {"@type": "Organization", "name": "C樂遊", "logo": {"@type": "ImageObject", "url": "https://polik18.github.io/assets/c-le-you-logo.jpg"}}, "mainEntityOfPage": "https://polik18.github.io/blog/3d-printing-guide.html", "image": "https://blogger.googleusercontent.com/img/a/AVvXsEhPxEtYZdmxAeLz1TxFjc-g0Lmz5fwmg3GOpOlV2ievQktdizwN0J7xUN2ED68JiYBAZFwp4fda8JMEeVhBkjpC40IksKNHWGKUbvjw6pvG2_K8yHku4wQP7AzDyLIQP823c4WaRzoOBQvvRx77-p9L5saZYDeluGbLCFc8lSchQw2QItyKFhL_JM_gSps=w640-h350"}</script>
   <style>
@@ -27,7 +29,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
-  <header class="site-header"><nav class="nav-shell" aria-label="主要導覽"><a class="brand" href="../"><span class="brand-mark" aria-hidden="true">P</span><span>Polik Projects<small>TOOLS FOR REAL WORK</small></span></a><div class="site-nav"><a href="../">總覽</a><a href="../education.html">教學現場</a><a href="../creator.html">內容創作</a><a href="../systems.html">系統診斷</a><a href="../experiments.html">互動實驗</a></div></nav></header>
+  <header class="site-header"><nav class="nav-shell" aria-label="主要導覽"><a class="brand" href="../"><span class="brand-logo" aria-hidden="true"><img class="brand-logo-d" src="../assets/brand/polik-header.svg?v=20261123" alt="" width="99" height="46"><img class="brand-logo-l" src="../assets/brand/polik-header-light.svg?v=20261123" alt="" width="99" height="46"><i class="brand-glint"></i></span><span class="brand-text"><span class="brand-vh">polik</span><small>TOOLS FOR<br>REAL WORK</small></span></a><div class="site-nav"><a href="../">總覽</a><a href="../education.html">教學現場</a><a href="../creator.html">內容創作</a><a href="../systems.html">系統診斷</a><a href="../experiments.html">互動實驗</a></div></nav></header>
   <main id="main">
     <section class="page-hero"><div class="container"><div class="breadcrumb"><a href="../">專案總覽</a> / <a href="../#blog">C樂遊文章精選</a></div><h1>【3D列印新手全指南】從 3D 建模到 Blender 實戰：技術原理、材料挑選與未來應用完整解析</h1><p class="post-meta">作者：小黃老師（C樂遊）・發表於 2026-09-07</p></div></section>
     <article class="post-body">
