@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174f3c">
+  <meta name="description" content="在學習 Blender 3D 建模準備進行 3D 列印時，許多新手最常遇到的挫折就是：在電腦螢幕上看起來好好的模型，一丟進切片軟體（如 Cura、PrusaSlicer、Bambu Studio）就破面滿天飛、甚至列印到一半因為壁厚過薄或懸垂過陡而整組翻車！">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://polik18.github.io/blog/blender-3d-print-toolbox.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="【Blender 3D列印新手必看】官方內建神器「3D Print Toolbox」設定教學：一鍵檢查破面與非流形修復">
+  <meta property="og:description" content="在學習 Blender 3D 建模準備進行 3D 列印時，許多新手最常遇到的挫折就是：在電腦螢幕上看起來好好的模型，一丟進切片軟體（如 Cura、PrusaSlicer、Bambu Studio）就破面滿天飛、甚至列印到一半因為壁厚過薄或懸垂過陡而整組翻車！">
+  <meta property="og:url" content="https://polik18.github.io/blog/blender-3d-print-toolbox.html">
+  <meta property="og:image" content="https://img.youtube.com/vi/c462tvTwPm8/maxresdefault.jpg">
+  <link rel="icon" href="../assets/brand/favicon.svg?v=20261123" type="image/svg+xml">
+  <link rel="icon" href="../assets/brand/favicon-32.png?v=20261123" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png?v=20261123">
+  <link rel="stylesheet" href="../assets/portfolio.css?v=20261123c">
+  <title>【Blender 3D列印新手必看】官方內建神器「3D Print Toolbox」設定教學：一鍵檢查破面與非流形修復</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "【Blender 3D列印新手必看】官方內建神器「3D Print Toolbox」設定教學：一鍵檢查破面與非流形修復", "description": "在學習 Blender 3D 建模準備進行 3D 列印時，許多新手最常遇到的挫折就是：在電腦螢幕上看起來好好的模型，一丟進切片軟體（如 Cura、PrusaSlicer、Bambu Studio）就破面滿天飛、甚至列印到一半因為壁厚過薄或懸垂過陡而整組翻車！", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "author": {"@type": "Person", "name": "小黃老師"}, "publisher": {"@type": "Organization", "name": "C樂遊", "logo": {"@type": "ImageObject", "url": "https://polik18.github.io/assets/c-le-you-logo.jpg"}}, "mainEntityOfPage": "https://polik18.github.io/blog/blender-3d-print-toolbox.html", "image": "https://img.youtube.com/vi/c462tvTwPm8/maxresdefault.jpg"}</script>
+  <style>
+    .page-hero h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.25;max-width:900px}
+    .post-body{max-width:820px;margin:0 auto;padding:8px 16px 48px;overflow-wrap:anywhere}
+    .post-body img{max-width:100%;height:auto}
+    .post-body a img{display:block;margin:0 auto}
+    .post-meta{color:#5b6b64;font-size:.95rem;margin-top:12px}
+    .post-source{max-width:820px;margin:24px auto 0;padding:14px 16px;border:1px solid #d7e3dc;border-radius:10px;background:#f5faf7;font-size:.95rem}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <header class="site-header"><nav class="nav-shell" aria-label="主要導覽"><a class="brand" href="../"><span class="brand-logo" aria-hidden="true"><img class="brand-logo-d" src="../assets/brand/polik-header.svg?v=20261123" alt="" width="99" height="46"><img class="brand-logo-l" src="../assets/brand/polik-header-light.svg?v=20261123" alt="" width="99" height="46"><i class="brand-glint"></i></span><span class="brand-text"><span class="brand-vh">polik</span><small>TOOLS FOR<br>REAL WORK</small></span></a><div class="site-nav"><a href="../">總覽</a><a href="../education.html">教學現場</a><a href="../creator.html">內容創作</a><a href="../systems.html">系統診斷</a><a href="../experiments.html">互動實驗</a></div></nav></header>
+  <main id="main">
+    <section class="page-hero"><div class="container"><div class="breadcrumb"><a href="../">專案總覽</a> / <a href="../#blog">C樂遊文章精選</a></div><h1>【Blender 3D列印新手必看】官方內建神器「3D Print Toolbox」設定教學：一鍵檢查破面與非流形修復</h1><p class="post-meta">作者：小黃老師（C樂遊）・發表於 2026-11-28</p></div></section>
+    <article class="post-body">
+
+<div style="margin-bottom: 24px; text-align: center;">
+  <a href="https://www.youtube.com/watch?v=c462tvTwPm8" rel="noopener" target="_blank">
+    <img alt="【Blender 3D列印新手必看】官方內建神器「3D Print Toolbox」設定教學：一鍵檢查破面與非流形修復" src="https://img.youtube.com/vi/c462tvTwPm8/maxresdefault.jpg" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); height: auto; max-width: 100%;" />
+  </a>
+</div>
+
+<p>在學習 Blender 3D 建模準備進行 3D 列印時，許多新手最常遇到的挫折就是：在電腦螢幕上看起來好好的模型，一丟進切片軟體（如 Cura、PrusaSlicer、Bambu Studio）就破面滿天飛、甚至列印到一半因為壁厚過薄或懸垂過陡而整組翻車！</p>
+
+<p>其實，Blender 官方早已為創客們內建了一個非常強大且完全免費的官方附加元件 —— <strong>3D Print Toolbox（3D 列印工具箱）</strong>！</p>
+
+<h2>一、為什麼需要 3D Print Toolbox？</h2>
+<p>在一般 3D 視覺建模中，模型表面即使有「破洞」或「重疊面」在渲染時通常看不出來；但在實體 3D 列印中，模型必須具備<strong>「流形（Manifold）」</strong>結構 —— 也就是模型必須像一個完整、密閉且具備內外實體厚度的水球，不能有任何漏水的縫隙或零厚度的面。</p>
+<p>3D Print Toolbox 能幫你做到：</p>
+<ul><li><strong>自動檢測非流形邊（Non-manifold Edges）</strong>：找出模型開口、破面與多餘的內部幾何。</li><li><strong>壁厚檢測（Wall Thickness）</strong>：預先檢查是否有小於噴頭直徑的極薄壁面。</li><li><strong>懸垂角安全分析（Overhang Angles）</strong>：分析哪些區域角度大於 45 度需要額外加支撐。</li><li><strong>一鍵清理與 STL 導出</strong>：一鍵修復畸變頂點並輸出切片專用乾淨 STL 檔。</li></ul>
+
+<h2>二、極速設定步驟（1 分鐘搞定）</h2>
+<ol><li>開啟 Blender，點選頂部選單 <code>Edit（編輯）</code> &gt; <code>Preferences（偏好設定）</code>。</li><li>在左側切換到 <code>Add-ons（附加元件）</code> 標籤。</li><li>在右上角搜尋框輸入 <code>3D Print</code>。</li><li>找到 <strong>Mesh: 3D-Print Toolbox</strong>，將前面的勾選框打勾啟用即可！</li><li>回到 3D 視圖，按下鍵盤快捷鍵 <code>N</code> 展開右側側邊欄，即可看到全新專屬的 <strong>3D-Print</strong> 標籤頁！</li></ol>
+
+<h2>三、完整 1 分鐘快速影片示範</h2>
+<div style="margin: 20px 0; text-align: center;">
+  <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" frameborder="0" height="315" src="https://www.youtube.com/embed/c462tvTwPm8" style="max-width: 100%;" title="YouTube video player" width="560"></iframe>
+</div>
+
+<p>影片連結：<a href="https://www.youtube.com/watch?v=c462tvTwPm8" rel="noopener" target="_blank">https://www.youtube.com/watch?v=c462tvTwPm8</a></p>
+
+<hr style="border-top: 1px solid #eee; border: 0; margin: 30px 0;" />
+<p>大家平時建模準備 3D 列印前，都會先做哪些檢查？還是直接硬切上機？歡迎在下方留言或到我們的社群一起交流討論！</p>
+
+    </article>
+    <aside class="post-source">本文同步發表於 <a href="https://polik18.blogspot.com/2026/11/blender-3d3d-print-toolbox.html">C樂遊部落格</a>。更多教學文章請見 <a href="../#blog">文章精選</a> 或 <a href="https://polik18.blogspot.com/">C樂遊部落格首頁</a>。</aside>
+  </main>
+  <footer class="site-footer"><div class="container footer-grid"><div><strong>Polik Projects</strong><p>以教學現場為起點，持續探索瀏覽器能替工作流程做到什麼。</p></div><div class="footer-links"><a href="../education.html">教學</a><a href="../creator.html">創作</a><a href="../systems.html">系統</a><a href="../experiments.html">實驗</a><a href="https://polik18.blogspot.com/">部落格</a></div></div></footer>
+  <script src="../assets/site-stats.js?v=20261002-2" defer></script>
+</body>
+</html>

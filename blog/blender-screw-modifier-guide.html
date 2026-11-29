@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174f3c">
+  <meta name="description" content="在 Blender 3D 建模世界中，製作花瓶、酒杯、碗盤等軸對稱物體時，初學者常犯的錯誤就是用圓柱體一個面一個面辛苦地「擠出 (Extrude)」與縮放。不僅耗時，表面弧度還很容易凹凸不平！">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://polik18.github.io/blog/blender-screw-modifier-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="【Blender教學】新手必學3D旋轉建模：從一條線到漂亮花瓶！超實用 Screw 螺旋修改器完整攻略">
+  <meta property="og:description" content="在 Blender 3D 建模世界中，製作花瓶、酒杯、碗盤等軸對稱物體時，初學者常犯的錯誤就是用圓柱體一個面一個面辛苦地「擠出 (Extrude)」與縮放。不僅耗時，表面弧度還很容易凹凸不平！">
+  <meta property="og:url" content="https://polik18.github.io/blog/blender-screw-modifier-guide.html">
+  <meta property="og:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg32Qx1kefe09ylitTmYLUY58RNVrO9UKT2_ql5UFRRxawiSlk1VhdFpqkq40x_T9k1yCAD4x0M-lINzXXlN_psIQKR1d9Bksu3R2hrLmoxg4S7GgA5oUE_iVnp4o-e-PfDNnU5035anLRFfNR1QbT3QGihpWh_vGBEJS_aWF5gtsiQcuI8hfVNYBgSVOY/w640-h360/IMZm4SFFLT_Ng%20(1).png">
+  <link rel="icon" href="../assets/brand/favicon.svg?v=20261123" type="image/svg+xml">
+  <link rel="icon" href="../assets/brand/favicon-32.png?v=20261123" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png?v=20261123">
+  <link rel="stylesheet" href="../assets/portfolio.css?v=20261123c">
+  <title>【Blender教學】新手必學3D旋轉建模：從一條線到漂亮花瓶！超實用 Screw 螺旋修改器完整攻略｜C樂遊</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "【Blender教學】新手必學3D旋轉建模：從一條線到漂亮花瓶！超實用 Screw 螺旋修改器完整攻略", "description": "在 Blender 3D 建模世界中，製作花瓶、酒杯、碗盤等軸對稱物體時，初學者常犯的錯誤就是用圓柱體一個面一個面辛苦地「擠出 (Extrude)」與縮放。不僅耗時，表面弧度還很容易凹凸不平！", "datePublished": "2026-11-25", "dateModified": "2026-11-26", "author": {"@type": "Person", "name": "小黃老師"}, "publisher": {"@type": "Organization", "name": "C樂遊", "logo": {"@type": "ImageObject", "url": "https://polik18.github.io/assets/c-le-you-logo.jpg"}}, "mainEntityOfPage": "https://polik18.github.io/blog/blender-screw-modifier-guide.html", "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg32Qx1kefe09ylitTmYLUY58RNVrO9UKT2_ql5UFRRxawiSlk1VhdFpqkq40x_T9k1yCAD4x0M-lINzXXlN_psIQKR1d9Bksu3R2hrLmoxg4S7GgA5oUE_iVnp4o-e-PfDNnU5035anLRFfNR1QbT3QGihpWh_vGBEJS_aWF5gtsiQcuI8hfVNYBgSVOY/w640-h360/IMZm4SFFLT_Ng%20(1).png"}</script>
+  <style>
+    .page-hero h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.25;max-width:900px}
+    .post-body{max-width:820px;margin:0 auto;padding:8px 16px 48px;overflow-wrap:anywhere}
+    .post-body img{max-width:100%;height:auto}
+    .post-body a img{display:block;margin:0 auto}
+    .post-meta{color:#5b6b64;font-size:.95rem;margin-top:12px}
+    .post-source{max-width:820px;margin:24px auto 0;padding:14px 16px;border:1px solid #d7e3dc;border-radius:10px;background:#f5faf7;font-size:.95rem}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <header class="site-header"><nav class="nav-shell" aria-label="主要導覽"><a class="brand" href="../"><span class="brand-logo" aria-hidden="true"><img class="brand-logo-d" src="../assets/brand/polik-header.svg?v=20261123" alt="" width="99" height="46"><img class="brand-logo-l" src="../assets/brand/polik-header-light.svg?v=20261123" alt="" width="99" height="46"><i class="brand-glint"></i></span><span class="brand-text"><span class="brand-vh">polik</span><small>TOOLS FOR<br>REAL WORK</small></span></a><div class="site-nav"><a href="../">總覽</a><a href="../education.html">教學現場</a><a href="../creator.html">內容創作</a><a href="../systems.html">系統診斷</a><a href="../experiments.html">互動實驗</a></div></nav></header>
+  <main id="main">
+    <section class="page-hero"><div class="container"><div class="breadcrumb"><a href="../">專案總覽</a> / <a href="../#blog">C樂遊文章精選</a></div><h1>【Blender教學】新手必學3D旋轉建模：從一條線到漂亮花瓶！超實用 Screw 螺旋修改器完整攻略</h1><p class="post-meta">作者：小黃老師（C樂遊）・發表於 2026-11-25</p></div></section>
+    <article class="post-body">
+<p></p><div class="separator" style="clear: both; text-align: center;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg32Qx1kefe09ylitTmYLUY58RNVrO9UKT2_ql5UFRRxawiSlk1VhdFpqkq40x_T9k1yCAD4x0M-lINzXXlN_psIQKR1d9Bksu3R2hrLmoxg4S7GgA5oUE_iVnp4o-e-PfDNnU5035anLRFfNR1QbT3QGihpWh_vGBEJS_aWF5gtsiQcuI8hfVNYBgSVOY/s1600/IMZm4SFFLT_Ng%20%281%29.png" style="margin-left: 1em; margin-right: 1em;"><img alt="" data-original-height="768" data-original-width="1365" height="360" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg32Qx1kefe09ylitTmYLUY58RNVrO9UKT2_ql5UFRRxawiSlk1VhdFpqkq40x_T9k1yCAD4x0M-lINzXXlN_psIQKR1d9Bksu3R2hrLmoxg4S7GgA5oUE_iVnp4o-e-PfDNnU5035anLRFfNR1QbT3QGihpWh_vGBEJS_aWF5gtsiQcuI8hfVNYBgSVOY/w640-h360/IMZm4SFFLT_Ng%20(1).png" width="640" /></a></div><br /><br /><p></p><p>在 Blender 3D 建模世界中，製作花瓶、酒杯、碗盤等軸對稱物體時，初學者常犯的錯誤就是用圓柱體一個面一個面辛苦地「擠出 (Extrude)」與縮放。不僅耗時，表面弧度還很容易凹凸不平！</p>
+<p>今天小黃老師要為大家介紹最優雅、最精確的做法——<strong>Screw（螺旋修改器）</strong>旋轉成型法。只要繪製一條輪廓線，3 秒內就能自動繞軸旋轉成完美的 3D 模型！</p>
+
+<h2>影音完整教學</h2>
+<p>本集教學影片時長僅 4 分 53 秒，節奏緊湊無廢話，新手跟著操作保證一次成功：</p>
+<p><a href="https://youtu.be/5HRwn0JZFs8" rel="noopener noreferrer" target="_blank">點此觀看完整教學影片：https://youtu.be/5HRwn0JZFs8</a></p>
+
+<h2>四大核心操作步驟</h2>
+<ol>
+  <li><strong>建立參考平面與輪廓：</strong>切換至正視圖（數字鍵 1），加入「曲線 (Curve)」或「單頂點網格」，沿著花瓶剖面描出半邊輪廓。</li>
+  <li><strong>維持物件原點 (Origin)：</strong>這是最關鍵的一步！確保旋轉軸心位於花瓶的正中心（原點），切勿在物件模式隨意移動軸心。</li>
+  <li><strong>添加 Screw 修改器：</strong>在修改器面板選取 Screw，軸向設定為 Z 軸，角度維持預設 360 度。</li>
+  <li><strong>調整圓滑度與法線：</strong>調整 Steps（步數）控制多邊形面數，並勾選 Generate Normals / Smooth Shading 確保表面光滑無破面。</li>
+</ol>
+
+<h2>重點技巧小結</h2>
+<p>Screw 修改器不僅能做花瓶，調整螺旋高度 (Screw 數值) 還能輕鬆做出彈簧、樓梯與螺絲釘！這絕對是 Blender 入門必備的神級工具。</p>
+<p>若在操作過程有任何問題，歡迎在影片下方留言，也記得訂閱「小黃老師」頻道掌握更多 3D 與數位技術教學！</p>
+    </article>
+    <aside class="post-source">本文同步發表於 <a href="https://polik18.blogspot.com/2026/11/blender3d-screw.html">C樂遊部落格</a>。更多教學文章請見 <a href="../#blog">文章精選</a> 或 <a href="https://polik18.blogspot.com/">C樂遊部落格首頁</a>。</aside>
+  </main>
+  <footer class="site-footer"><div class="container footer-grid"><div><strong>Polik Projects</strong><p>以教學現場為起點，持續探索瀏覽器能替工作流程做到什麼。</p></div><div class="footer-links"><a href="../education.html">教學</a><a href="../creator.html">創作</a><a href="../systems.html">系統</a><a href="../experiments.html">實驗</a><a href="https://polik18.blogspot.com/">部落格</a></div></div></footer>
+  <script src="../assets/site-stats.js?v=20261002-2" defer></script>
+</body>
+</html>

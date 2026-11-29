@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174f3c">
+  <meta name="description" content="學 3D 建模，甜甜圈是許多人的第一步，但如果要真正掌握「硬表面家具建模」的基本功，最經典、最實用的起手式絕對是一張「木頭椅子」！看似簡單的一張椅子，其實把 Blender 最核心的「擠出 (Extrude)」、「環切 (Loop Cut)」、「鏡像 (Mirror)」與「倒角 (Bevel)」全部">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://polik18.github.io/blog/blender-wood-chair-modeling.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="【Blender 3D新手入門】從方塊到高質感木椅：掌握擠出、環切與鏡像的實戰建模攻略">
+  <meta property="og:description" content="學 3D 建模，甜甜圈是許多人的第一步，但如果要真正掌握「硬表面家具建模」的基本功，最經典、最實用的起手式絕對是一張「木頭椅子」！看似簡單的一張椅子，其實把 Blender 最核心的「擠出 (Extrude)」、「環切 (Loop Cut)」、「鏡像 (Mirror)」與「倒角 (Bevel)」全部">
+  <meta property="og:url" content="https://polik18.github.io/blog/blender-wood-chair-modeling.html">
+  <meta property="og:image" content="https://img.youtube.com/vi/v4Ib9dnRXG4/maxresdefault.jpg">
+  <link rel="icon" href="../assets/brand/favicon.svg?v=20261123" type="image/svg+xml">
+  <link rel="icon" href="../assets/brand/favicon-32.png?v=20261123" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png?v=20261123">
+  <link rel="stylesheet" href="../assets/portfolio.css?v=20261123c">
+  <title>【Blender 3D新手入門】從方塊到高質感木椅：掌握擠出、環切與鏡像的實戰建模攻略｜C樂遊</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "【Blender 3D新手入門】從方塊到高質感木椅：掌握擠出、環切與鏡像的實戰建模攻略", "description": "學 3D 建模，甜甜圈是許多人的第一步，但如果要真正掌握「硬表面家具建模」的基本功，最經典、最實用的起手式絕對是一張「木頭椅子」！看似簡單的一張椅子，其實把 Blender 最核心的「擠出 (Extrude)」、「環切 (Loop Cut)」、「鏡像 (Mirror)」與「倒角 (Bevel)」全部", "datePublished": "2026-11-25", "dateModified": "2026-11-25", "author": {"@type": "Person", "name": "小黃老師"}, "publisher": {"@type": "Organization", "name": "C樂遊", "logo": {"@type": "ImageObject", "url": "https://polik18.github.io/assets/c-le-you-logo.jpg"}}, "mainEntityOfPage": "https://polik18.github.io/blog/blender-wood-chair-modeling.html", "image": "https://img.youtube.com/vi/v4Ib9dnRXG4/maxresdefault.jpg"}</script>
+  <style>
+    .page-hero h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.25;max-width:900px}
+    .post-body{max-width:820px;margin:0 auto;padding:8px 16px 48px;overflow-wrap:anywhere}
+    .post-body img{max-width:100%;height:auto}
+    .post-body a img{display:block;margin:0 auto}
+    .post-meta{color:#5b6b64;font-size:.95rem;margin-top:12px}
+    .post-source{max-width:820px;margin:24px auto 0;padding:14px 16px;border:1px solid #d7e3dc;border-radius:10px;background:#f5faf7;font-size:.95rem}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <header class="site-header"><nav class="nav-shell" aria-label="主要導覽"><a class="brand" href="../"><span class="brand-logo" aria-hidden="true"><img class="brand-logo-d" src="../assets/brand/polik-header.svg?v=20261123" alt="" width="99" height="46"><img class="brand-logo-l" src="../assets/brand/polik-header-light.svg?v=20261123" alt="" width="99" height="46"><i class="brand-glint"></i></span><span class="brand-text"><span class="brand-vh">polik</span><small>TOOLS FOR<br>REAL WORK</small></span></a><div class="site-nav"><a href="../">總覽</a><a href="../education.html">教學現場</a><a href="../creator.html">內容創作</a><a href="../systems.html">系統診斷</a><a href="../experiments.html">互動實驗</a></div></nav></header>
+  <main id="main">
+    <section class="page-hero"><div class="container"><div class="breadcrumb"><a href="../">專案總覽</a> / <a href="../#blog">C樂遊文章精選</a></div><h1>【Blender 3D新手入門】從方塊到高質感木椅：掌握擠出、環切與鏡像的實戰建模攻略</h1><p class="post-meta">作者：小黃老師（C樂遊）・發表於 2026-11-25</p></div></section>
+    <article class="post-body">
+<p class="article-cover-container" style="margin: 0 0 24px 0; text-align: center;"><a href="https://youtu.be/v4Ib9dnRXG4" rel="noopener noreferrer" target="_blank" title="Blender 3D建模入門教學：設計一張椅子"><img alt="Blender 3D建模入門教學：設計一張椅子" loading="eager" src="https://img.youtube.com/vi/v4Ib9dnRXG4/maxresdefault.jpg" style="border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.12); display: inline-block; height: auto; max-width: 100%;" title="Blender 3D建模入門教學：設計一張椅子" /></a></p><p>學 3D 建模，甜甜圈是許多人的第一步，但如果要真正掌握「硬表面家具建模」的基本功，最經典、最實用的起手式絕對是一張「木頭椅子」！看似簡單的一張椅子，其實把 Blender 最核心的「擠出 (Extrude)」、「環切 (Loop Cut)」、「鏡像 (Mirror)」與「倒角 (Bevel)」全部練過一遍。跟著小黃老師的 9 分鐘教學，從一個方塊開始，帶你打造屬於自己的第一件 3D 作品！</p><h2>完整 9 分鐘影音教學</h2><p>本集教學節奏明快、重點清晰，新手只要跟著影片依序操作，不到 10 分鐘就能完成模型：</p><p style="margin: 16px 0; text-align: center;"><a href="https://youtu.be/v4Ib9dnRXG4" rel="noopener noreferrer" style="background: #ff0000; border-radius: 6px; box-shadow: 0 2px 8px rgba(255,0,0,0.3); color: white; display: inline-block; font-weight: bold; padding: 12px 24px; text-decoration: none;" target="_blank">▶ 點此在 YouTube 觀看完整教學影片 (9:15)</a></p><h2>四大核心操作步驟</h2><ol><li><strong>立方體起手與座面定位：</strong>預設 Cube 進入編輯模式（Tab），用縮放（S 鍵搭配 Z 軸）壓平成坐墊厚度。</li><li><strong>環切工具（Ctrl + R）劃分椅腳：</strong>在底面下環切兩道橫線與兩道直線，精準定出四個角落的椅腳安裝區域。</li><li><strong>鏡像修改器（Mirror）神技：</strong>善用對稱特性，加入 Mirror 修改器，只要做一隻椅腳，另外三隻自動鏡像生成，省下 75% 的重複工！</li><li><strong>靠背擠出與倒角收邊（Ctrl + B）：</strong>選取上方邊緣面向上擠出（E）成椅背，最後為全體外邊緣加上微倒角，讓邊緣產生自然的高光反光，擺脫塑膠生硬感。</li></ol><h2>新手三大翻車避坑重點</h2><ul><li><strong>千萬別忘了 Apply Scale（Ctrl + A）：</strong>如果在物件模式縮放過方塊，一定要按 Ctrl + A 選擇「套用所有變換」，否則倒角時邊緣會被壓扁、弧度嚴重變形！</li><li><strong>避免內部面殘留：</strong>鏡像對稱時記得勾選 Clipping（夾住），防止中縫產生多餘的內部重疊面導致算圖破面。</li><li><strong>人體工學比例檢查：</strong>善用數字鍵 1 切換正視圖，確保椅腳高度與椅背比例符合現實比例。</li></ul><h2>重點小結與互動</h2><p>做完這張木頭椅子後，大家還可以試著微調參數做成圓凳、高腳吧檯椅或辦公椅！你在建模時有遇到什麼卡關的地方嗎？歡迎在影片下方留言交流，也記得訂閱「小黃老師」頻道掌握更多 3D 建模實戰秘技！</p>
+    </article>
+    <aside class="post-source">本文同步發表於 <a href="https://polik18.blogspot.com/2026/11/blender-3d.html">C樂遊部落格</a>。更多教學文章請見 <a href="../#blog">文章精選</a> 或 <a href="https://polik18.blogspot.com/">C樂遊部落格首頁</a>。</aside>
+  </main>
+  <footer class="site-footer"><div class="container footer-grid"><div><strong>Polik Projects</strong><p>以教學現場為起點，持續探索瀏覽器能替工作流程做到什麼。</p></div><div class="footer-links"><a href="../education.html">教學</a><a href="../creator.html">創作</a><a href="../systems.html">系統</a><a href="../experiments.html">實驗</a><a href="https://polik18.blogspot.com/">部落格</a></div></div></footer>
+  <script src="../assets/site-stats.js?v=20261002-2" defer></script>
+</body>
+</html>
