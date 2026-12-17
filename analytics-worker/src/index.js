@@ -10,6 +10,7 @@ const TRACKED_PATHS = new Set([
   '/creator.html',
   '/systems.html',
   '/experiments.html',
+  '/nanhai-academy-empire/',
   '/PremLogin.html',
   '/grok-premlogin.html',
   '/chatgpt-premlogin.html',
